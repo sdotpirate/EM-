@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>S. Albert Glass – Emergency Service Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #003f7f;
+      --accent: #e67e22;
+      --bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --border: #d0d4dd;
+      --danger: #b00020;
+      --green-edit: #e4f7e7;
+      --text-main: #1e2430;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #eaf1ff, #f5f7fa 40%, #ffffff 80%);
+      color: var(--text-main);
+    }
+
+    header {
+      padding: 1.5rem 1rem;
+      background: linear-gradient(135deg, var(--primary), #001f3f);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;   /* one single column */
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4b5563;
+    }
+
+    select,
+    input[type="number"] {
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.65rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background-color: var(--green-edit);
+      outline: none;
+      transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      width: 100%;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 63, 127, 0.15);
+      background-color: #f0fff1;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .hint strong {
+      color: #374151;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0.5rem 0 1rem;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .badge-dot {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+    }
+
+    .badge-dot.green {
+      background: #16a34a;
+    }
+
+    .badge-dot.white {
+      background: #e5e7eb;
+      border: 1px dashed #9ca3af;
+    }
+
+    .summary {
+      margin-top: 1.5rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 1rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 720px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 0.4rem 0.2rem;
+    }
+
+    .summary-table th {
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-table td:nth-child(2) {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .summary-table tr.subtotal {
+      font-weight: 600;
+      border-top: 1px dashed var(--border);
+    }
+
+    .summary-table tr.total {
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-top: 2px solid #111827;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .pill-label {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    .pill-value {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .footer-note {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .footer-note strong {
+      color: #374151;
+    }
+
+    .danger-note {
+      color: var(--danger);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>S. Albert Glass – Emergency Service Menu</h1>
+    <p>Quick calculator for emergency service calls &amp; board-ups</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>
+        Emergency Service Calculator
+        <span class="tag">Internal Use</span>
+      </h2>
+
+     
+
+      
+      <form id="menu-form" autocomplete="off">
+        <div class="grid">
+          <!-- SERVICE TYPE -->
+          <div class="field-group">
+            <label for="serviceType">Service Type</label>
+            <select id="serviceType">
+              <option value="">Select from list…</option>
+              <!-- Sheet2 options -->
+              <option value="675">Doorlite – Replacement Clear Lami (standard size) – $675</option>
+              <option value="800">Doorlite – Replacement Clear Lami (custom) – $800</option>
+              <option value="900">Doorlite – Replacement Clear Lami (jumbo) – $900</option>
+              <option value="1000">Doorlite – Replacement Clear Lami (other) – $1,000</option>
+
+              <option value="750">Doorlite – Replacement Bronze Lami (standard size) – $750</option>
+              <option value="875">Doorlite – Replacement Bronze Lami (custom) – $875</option>
+              <option value="975">Doorlite – Replacement Bronze Lami (jumbo) – $975</option>
+              <option value="1000">Doorlite – Replacement Bronze Lami (other) – $1,000</option>
+
+              <option value="750">Doorlite – Replacement Gray Lami (standard size) – $750</option>
+              <option value="875">Doorlite – Replacement Gray Lami (custom) – $875</option>
+              <option value="975">Doorlite – Replacement Gray Lami (jumbo) – $975</option>
+              <option value="1000">Doorlite – Replacement Gray Lami (other) – $1,000</option>
+
+              <option value="675">IGU – 1 Lite Clean Out (standard) – $675</option>
+              <option value="750">IGU – 1 Lite Clean Out (jumbo) – $750</option>
+              <option value="825">IGU – 1 Lite Clean Out – $825</option>
+
+              <option value="675">Board Up – 1 Board – $675</option>
+              <option value="750">Board Up – 2 Board – $750</option>
+              <option value="825">Board Up – 3 Board – $825</option>
+              <option value="900">Board Up – 4 Board – $900</option>
+              <option value="975">Board Up – 5 Board – $975</option>
+              <option value="1050">Board Up – 6 Board – $1,050</option>
+              <option value="1125">Board Up – 7 Board – $1,125</option>
+              <option value="1200">Board Up – 8 Board – $1,200</option>
+
+              <option value="675">Security Film – 1 Lite – $675</option>
+              <option value="750">Security Film – 2 Lite – $750</option>
+              <option value="825">Security Film – 3 Lite – $825</option>
+              <option value="900">Security Film – 4 Lite – $900</option>
+              <option value="975">Security Film – 5 Lite – $975</option>
+              <option value="1050">Security Film – 6 Lite – $1,050</option>
+              <option value="1125">Security Film – 7 Lite – $1,125</option>
+              <option value="1200">Security Film – 8 Lite – $1,200</option>
+
+              <option value="575">Door Repair – Adjustment – $575</option>
+              <option value="675">Door Repair – Parts Replace – $675</option>
+              <option value="775">Door Repair – Door Closer Replacement – $775</option>
+              <option value="1000">Door Repair – Pivot Replacement – $1,000</option>
+
+              <option value="0">Other – $0 (enter value as Extra)</option>
+              <option value="1500">Riot – $1,500</option>
+            </select>
+          </div>
+
+          <!-- ADDITIONAL BOARD -->
+          <div class="field-group">
+            <label for="additionalBoard">Additional Board</label>
+            <select id="additionalBoard">
+              <option value="0">None</option>
+              <!-- Sheet5 options -->
+              <option value="75">Additional Board 1 – $75</option>
+              <option value="150">Additional Board 2 – $150</option>
+              <option value="225">Additional Board 3 – $225</option>
+              <option value="300">Additional Board 4 – $300</option>
+              <option value="375">Additional Board 5 – $375</option>
+              <option value="450">Additional Board 6 – $450</option>
+              <option value="525">Additional Board 7 – $525</option>
+              <option value="600">Additional Board 8 – $600</option>
+              <option value="675">Additional Board 9 – $675</option>
+              <option value="750">Additional Board 10 – $750</option>
+            </select>
+          </div>
+
+          <!-- ADDITIONAL TECH #1 -->
+          <div class="field-group">
+            <label for="additionalTech1">Additional Tech #1</label>
+            <select id="additionalTech1">
+              <option value="0">None</option>
+              <!-- Sheet3 options -->
+              <option value="225">Additional Tech (2 Hour) – $225</option>
+              <option value="300">Additional Tech (4 Hour) – $300</option>
+              <option value="375">Additional Tech (6 Hour) – $375</option>
+              <option value="450">Additional Tech (8 Hour) – $450</option>
+            </select>
+          </div>
+
+          <!-- ADDITIONAL TECH #2 -->
+          <div class="field-group">
+            <label for="additionalTech2">Additional Tech #2</label>
+            <select id="additionalTech2">
+              <option value="0">None</option>
+              <!-- Same list as Tech #1 -->
+              <option value="225">Additional Tech (2 Hour) – $225</option>
+              <option value="300">Additional Tech (4 Hour) – $300</option>
+              <option value="375">Additional Tech (6 Hour) – $375</option>
+              <option value="450">Additional Tech (8 Hour) – $450</option>
+            </select>
+          </div>
+
+          <!-- EXTRA 1 -->
+          <div class="field-group">
+            <label for="extra1">Extra – Additional #1 ($)</label>
+            <input id="extra1" type="number" step="1" min="0" placeholder="0" />
+          </div>
+
+          <!-- EXTRA 2 -->
+          <div class="field-group">
+            <label for="extra2">Extra – Additional #2 ($)</label>
+            <input id="extra2" type="number" step="1" min="0" placeholder="0" />
+          </div>
+
+          <!-- EXTRA 3 -->
+          <div class="field-group">
+            <label for="extra3">Extra – Additional #3 ($)</label>
+            <input id="extra3" type="number" step="1" min="0" placeholder="0" />
+          </div>
+
+          <!-- MULTIPLIER -->
+          <div class="field-group">
+            <label for="multiplier">Multiplier</label>
+            <select id="multiplier">
+              <!-- Sheet4 -->
+              <option value="1">Standard ×1.00</option>
+              <option value="2">Holiday ×2.00</option>
+              <option value="3">Riot ×3.00</option>
+            </select>
+  
+          </div>
+
+          <!-- DISCOUNT -->
+          <div class="field-group">
+            <label for="discount">Discount</label>
+            <select id="discount">
+              <!-- Sheet6 (0 → 50%) -->
+              <option value="0">0%</option>
+              <option value="0.02">2%</option>
+              <option value="0.05">5%</option>
+              <option value="0.10">10%</option>
+              <option value="0.15">15%</option>
+              <option value="0.20">20%</option>
+              <option value="0.25">25%</option>
+              <option value="0.30">30%</option>
+              <option value="0.35">35%</option>
+              <option value="0.40">40%</option>
+              <option value="0.45">45%</option>
+              <option value="0.50">50%</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="summary">
+        <div class="summary-grid">
+          <div>
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>Line</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Service Type</td>
+                  <td id="lineService">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Additional Board</td>
+                  <td id="lineBoard">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Additional Tech #1</td>
+                  <td id="lineTech1">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Additional Tech #2</td>
+                  <td id="lineTech2">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Extra – Additional #1</td>
+                  <td id="lineExtra1">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Extra – Additional #2</td>
+                  <td id="lineExtra2">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Extra – Additional #3</td>
+                  <td id="lineExtra3">$0.00</td>
+                </tr>
+                <tr class="subtotal">
+                  <td>Subtotal (before multiplier)</td>
+                  <td id="subtotal">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Multiplier applied</td>
+                  <td id="afterMultiplier">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Discount amount</td>
+                  <td id="discountAmount">–$0.00</td>
+                </tr>
+                <tr class="total">
+                  <td>Total</td>
+                  <td id="grandTotal">$0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            
+            </div>
+                        <p class="footer-note danger-note">
+              Reminder: This is an internal estimating tool. Final pricing should follow SAG policies and management approval.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function parseMoney(value) {
+      const n = parseFloat(value);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function formatMoney(n) {
+      return n.toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function calculate() {
+      const serviceType = parseMoney(document.getElementById("serviceType").value);
+      const additionalBoard = parseMoney(document.getElementById("additionalBoard").value);
+      const tech1 = parseMoney(document.getElementById("additionalTech1").value);
+      const tech2 = parseMoney(document.getElementById("additionalTech2").value);
+
+      const extra1 = parseMoney(document.getElementById("extra1").value);
+      const extra2 = parseMoney(document.getElementById("extra2").value);
+      const extra3 = parseMoney(document.getElementById("extra3").value);
+
+      const multiplier = parseMoney(document.getElementById("multiplier").value) || 1;
+      const discount = parseMoney(document.getElementById("discount").value) || 0;
+
+      const subtotal = serviceType + additionalBoard + tech1 + tech2 + extra1 + extra2 + extra3;
+      const afterMultiplier = subtotal * multiplier;
+      const discountAmt = afterMultiplier * discount;
+      const total = afterMultiplier - discountAmt;
+
+      document.getElementById("lineService").textContent = formatMoney(serviceType);
+      document.getElementById("lineBoard").textContent = formatMoney(additionalBoard);
+      document.getElementById("lineTech1").textContent = formatMoney(tech1);
+      document.getElementById("lineTech2").textContent = formatMoney(tech2);
+      document.getElementById("lineExtra1").textContent = formatMoney(extra1);
+      document.getElementById("lineExtra2").textContent = formatMoney(extra2);
+      document.getElementById("lineExtra3").textContent = formatMoney(extra3);
+
+      document.getElementById("subtotal").textContent = formatMoney(subtotal);
+      document.getElementById("afterMultiplier").textContent = formatMoney(afterMultiplier);
+      document.getElementById("discountAmount").textContent = "–" + formatMoney(discountAmt);
+      document.getElementById("grandTotal").textContent = formatMoney(total);
+    }
+
+    const inputs = [
+      "serviceType",
+      "additionalBoard",
+      "additionalTech1",
+      "additionalTech2",
+      "extra1",
+      "extra2",
+      "extra3",
+      "multiplier",
+      "discount"
+    ];
+
+    inputs.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", calculate);
+      el.addEventListener("input", calculate);
+    });
+
+    // Initial calculation on page load
+    calculate();
+  </script>
+</body>
+</html>
